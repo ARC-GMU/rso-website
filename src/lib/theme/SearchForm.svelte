@@ -8,6 +8,11 @@
 	}: { query?: string; autofocus?: boolean; compact?: boolean } = $props();
 
 	const fieldId = $props.id();
+	let field: HTMLInputElement | undefined = $state();
+
+	$effect(() => {
+		if (autofocus) field?.focus();
+	});
 </script>
 
 <form action="/search" method="GET" role="search" class="flex w-full min-w-0">
@@ -19,7 +24,7 @@
 		value={query}
 		placeholder="Search projects, events, posts, members..."
 		autocomplete="off"
-		{autofocus}
+		bind:this={field}
 		class="min-w-0 flex-1 border border-r-0 border-[var(--arc-line)] bg-[var(--arc-surface)] px-4 font-medium text-[var(--arc-ink)] placeholder:text-[var(--arc-muted-2)] focus:border-[var(--arc-accent)] focus:ring-0 focus:outline-none {compact
 			? 'py-2.5 text-[14px]'
 			: 'py-3 text-[16px]'}"

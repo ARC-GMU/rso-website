@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import Icon from "@iconify/svelte";
 	import SocialLinksEditor from "$lib/components/SocialLinksEditor.svelte";
 	import { saveProfile, type MemberProfile } from "$lib/memberSession";
@@ -10,7 +11,7 @@
 	const bioLimit = 2000;
 	const savedNoticeMs = 2500;
 
-	const initial = profile;
+	const initial = untrack(() => profile);
 
 	let name = $state(initial.name);
 	let email = $state(initial.email);

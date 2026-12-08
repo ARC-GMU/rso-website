@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import Icon from "@iconify/svelte";
 	import ResourceFolderNode from "$lib/components/ResourceFolderNode.svelte";
 	import { filterTree, type ResourceFolder } from "$lib/resourceTree";
 
 	let { root, initiallyOpen }: { root: ResourceFolder; initiallyOpen: string[] } = $props();
 
-	let expanded = $state(new Set<string>(initiallyOpen));
+	let expanded = $state(new Set<string>(untrack(() => initiallyOpen)));
 	let filter = $state("");
 
 	let query = $derived(filter.trim());

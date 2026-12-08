@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import Icon from "@iconify/svelte";
 	import RichEditor from "$lib/components/RichEditor.svelte";
 	import UploadProgress from "$lib/components/UploadProgress.svelte";
@@ -24,7 +25,7 @@
 		onCancel: () => void;
 	} = $props();
 
-	const initial = editing;
+	const initial = untrack(() => editing);
 
 	let title = $state(initial?.title ?? "");
 	let body = $state(initial?.body ?? "");
