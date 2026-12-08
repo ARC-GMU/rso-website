@@ -114,6 +114,8 @@ function aboutEntries(pages: any[]): SearchEntry[] {
 
 const staticPages: SearchEntry[] = [
 	{ kind: "Page", title: "FAQ", summary: "Answers for new and prospective members.", href: "/faq", external: false, keywords: "questions join help new members" },
+	{ kind: "Page", title: "Lab Safety", summary: "Lab rules, batteries, drones and emergencies.", href: "/safety", external: false, keywords: "safety rules lipo battery soldering drone emergency police ehs trust" },
+	{ kind: "Page", title: "Opportunities", summary: "Open projects, competitions, internships and research.", href: "/opportunities", external: false, keywords: "internship job career research competition hackathon recruiting reu oscar summer" },
 	{ kind: "Page", title: "Partners and Sponsors", summary: "Our partners, sponsors and sponsorship tiers.", href: "/partners", external: false, keywords: "sponsor sponsorship donate tiers platinum gold silver bronze" },
 	{ kind: "Page", title: "Media Gallery", summary: "Photos and videos from the club.", href: "/media", external: false, keywords: "photos videos gallery pictures" },
 	{ kind: "Page", title: "Events", summary: "Meeting schedule and upcoming events.", href: "/events", external: false, keywords: "calendar meetings schedule" }

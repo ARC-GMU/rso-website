@@ -40,5 +40,7 @@ export const quickLinks: SearchEntry[] = [
 	{ kind: "Page", title: "Team", summary: "Officers and members", href: "/team", external: false, keywords: "" },
 	{ kind: "Page", title: "Activity", summary: "Blog posts and project updates", href: "/activity", external: false, keywords: "" },
 	{ kind: "Page", title: "FAQ", summary: "How to join and get involved", href: "/faq", external: false, keywords: "" },
+	{ kind: "Page", title: "Opportunities", summary: "Projects, internships and research", href: "/opportunities", external: false, keywords: "" },
+	{ kind: "Page", title: "Lab Safety", summary: "Lab rules and emergencies", href: "/safety", external: false, keywords: "" },
 	{ kind: "Page", title: "Partners and Sponsors", summary: "Our supporters and sponsorship tiers", href: "/partners", external: false, keywords: "" }
 ];

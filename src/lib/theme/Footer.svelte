@@ -14,6 +14,8 @@
 	const footerLinks = [
 		{ label: "MEMBER ACCOUNT", href: "/account", icon: "mdi:account-circle-outline", external: false },
 		{ label: "FAQ", href: "/faq", icon: "mdi:help-circle-outline", external: false },
+		{ label: "OPPORTUNITIES", href: "/opportunities", icon: "mdi:star-four-points-outline", external: false },
+		{ label: "SAFETY", href: "/safety", icon: "mdi:shield-check-outline", external: false },
 		{ label: "SPONSOR US", href: "/partners", icon: "mdi:handshake-outline", external: false },
 		{ label: "DONATE", href: donateUrl, icon: "mdi:hand-heart-outline", external: true },
 		{ label: "RSS", href: "/rss.xml", icon: "mdi:rss", external: false }

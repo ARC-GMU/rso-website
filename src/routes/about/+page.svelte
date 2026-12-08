@@ -115,6 +115,36 @@
 		</div>
 	</Panel>
 
+	<a
+		href="/safety"
+		class="group flex flex-col gap-4 border border-[var(--arc-accent)] bg-[var(--arc-accent)] p-5 text-[var(--arc-on-accent)] no-underline hover:bg-[var(--arc-accent-hover)] sm:flex-row sm:items-center sm:p-6"
+	>
+		<Icon icon="mdi:shield-check-outline" class="shrink-0 text-4xl" />
+		<div class="min-w-0 flex-1">
+			<div class="text-[12px] font-bold tracking-[0.12em] opacity-80">BEFORE YOU BUILD</div>
+			<div class="mt-1 text-[20px] font-bold">Lab Safety Rules</div>
+			<p class="m-0 mt-1 text-[14px] opacity-90">Batteries, soldering, tools and drones, plus what to do in an emergency.</p>
+		</div>
+		<span class="inline-flex shrink-0 items-center gap-1 border border-current px-4 py-2 text-[12px] font-bold tracking-[0.1em]">
+			READ THE RULES
+			<Icon icon="mdi:chevron-right" class="text-base transition-transform group-hover:translate-x-0.5" />
+		</span>
+	</a>
+
+	<a
+		href="/opportunities"
+		class="arc-panel group flex items-center gap-4 p-5 no-underline hover:bg-[var(--arc-fill)] sm:px-6"
+	>
+		<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--arc-accent)] text-[var(--arc-on-accent)]">
+			<Icon icon="mdi:star-four-points-outline" class="text-xl" />
+		</span>
+		<div class="min-w-0 flex-1">
+			<div class="text-[15px] font-bold text-[var(--arc-ink)] group-hover:text-[var(--arc-accent)]">Opportunities</div>
+			<p class="arc-note m-0 mt-1 text-[14px]">Open projects, competitions, internships and research.</p>
+		</div>
+		<Icon icon="mdi:chevron-right" class="shrink-0 text-xl text-[var(--arc-faint)] group-hover:text-[var(--arc-accent)]" />
+	</a>
+
 	{#if data.pages.length > 0}
 		<Panel title="LEARN MORE" flush>
 			<ul class="m-0 list-none divide-y divide-[var(--arc-line-soft)] p-0">
