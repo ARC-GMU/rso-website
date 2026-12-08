@@ -9,6 +9,15 @@
 		type SocialLink
 	} from "$lib/theme/content";
 	import { reduceMotion, toggleReduceMotion } from "$lib/motion";
+	import BackToTop from "$lib/theme/BackToTop.svelte";
+
+	const footerLinks = [
+		{ label: "MEMBER ACCOUNT", href: "/account", icon: "mdi:account-circle-outline", external: false },
+		{ label: "FAQ", href: "/faq", icon: "mdi:help-circle-outline", external: false },
+		{ label: "SPONSOR US", href: "/partners", icon: "mdi:handshake-outline", external: false },
+		{ label: "DONATE", href: donateUrl, icon: "mdi:hand-heart-outline", external: true },
+		{ label: "RSS", href: "/rss.xml", icon: "mdi:rss", external: false }
+	];
 
 	let socialLinks = $state<SocialLink[]>([]);
 	let darkMode = $state(false);
@@ -53,22 +62,19 @@
 				<div class="mt-2 text-[13px] font-medium text-[var(--arc-muted)]">
 					George Mason University
 				</div>
-				<a
-					href="/account"
-					class="mt-3 inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.06em] text-[var(--arc-ink)] no-underline hover:text-[var(--arc-accent)]"
-				>
-					<Icon icon="mdi:account-circle-outline" class="text-base" />
-					MEMBER ACCOUNT
-				</a>
-				<a
-					href={donateUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="mt-3 ml-4 inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.06em] text-[var(--arc-ink)] no-underline hover:text-[var(--arc-accent)]"
-				>
-					<Icon icon="mdi:hand-heart-outline" class="text-base" />
-					DONATE
-				</a>
+				<div class="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">
+					{#each footerLinks as link (link.href)}
+						<a
+							href={link.href}
+							target={link.external ? "_blank" : undefined}
+							rel={link.external ? "noopener noreferrer" : undefined}
+							class="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.06em] text-[var(--arc-ink)] no-underline hover:text-[var(--arc-accent)]"
+						>
+							<Icon icon={link.icon} class="text-base" />
+							{link.label}
+						</a>
+					{/each}
+				</div>
 			</div>
 
 			<div class="flex flex-wrap justify-center gap-3">
@@ -79,7 +85,7 @@
 						rel="noopener noreferrer"
 						aria-label={socialLabel(social)}
 						title={socialLabel(social)}
-						class="flex h-10 w-10 items-center justify-center border border-[var(--arc-line)] text-[var(--arc-ink)] no-underline hover:border-[var(--arc-accent)] hover:text-[var(--arc-accent)]"
+						class="arc-icon-btn"
 					>
 						<Icon icon={socialIcon(social)} class="text-lg" />
 					</a>
@@ -116,15 +122,13 @@
 					href="/legacy"
 					aria-label="Old site"
 					title="Old site"
-					class="flex h-10 w-10 items-center justify-center border border-[var(--arc-line)] text-[var(--arc-ink)] no-underline hover:border-[var(--arc-accent)] hover:text-[var(--arc-accent)]"
+					class="arc-icon-btn"
 				>
 					<Icon icon="mdi:history" class="text-lg" />
 				</a>
 
 				<button
-					class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border text-[var(--arc-ink)] hover:border-[var(--arc-accent)] hover:text-[var(--arc-accent)] {$reduceMotion
-						? 'border-[var(--arc-accent)] text-[var(--arc-accent)]'
-						: 'border-[var(--arc-line)]'}"
+					class="arc-icon-btn {$reduceMotion ? 'arc-icon-btn-active' : ''}"
 					aria-label={$reduceMotion ? "Turn animations on" : "Turn animations off"}
 					aria-pressed={$reduceMotion}
 					title={$reduceMotion ? "Turn animations on" : "Turn animations off"}
@@ -137,7 +141,7 @@
 				</button>
 
 				<button
-					class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-[var(--arc-line)] text-[var(--arc-ink)] hover:border-[var(--arc-accent)] hover:text-[var(--arc-accent)]"
+					class="arc-icon-btn"
 					aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
 					aria-pressed={darkMode}
 					title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
@@ -152,3 +156,5 @@
 		</div>
 	</div>
 </footer>
+
+<BackToTop />

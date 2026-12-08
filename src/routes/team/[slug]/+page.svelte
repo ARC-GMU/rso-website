@@ -3,6 +3,9 @@
 	import Icon from "@iconify/svelte";
 	import Header from "$lib/theme/Header.svelte";
 	import Footer from "$lib/theme/Footer.svelte";
+	import PageMeta from "$lib/theme/PageMeta.svelte";
+	import { personSchema } from "$lib/structuredData";
+	import Breadcrumbs from "$lib/theme/Breadcrumbs.svelte";
 	import { apiRoot } from "$lib/theme/content";
 	import { parseProjectMember } from "$lib/projectMember";
 
@@ -83,17 +86,25 @@
 		member.bio
 			? stripHtml(member.bio).slice(0, 200)
 			: (member.memberships ?? []).map(membershipLabel).join(", ") ||
-					`${member.name} — Autonomous Robotics Club.`
+					`${member.name} is a member of the Autonomous Robotics Club at George Mason University.`
 	);
 </script>
 
-<svelte:head>
-	<title>{member.name} - Autonomous Robotics Club</title>
-	<meta name="description" content={metaDescription} />
-	{#if member.photoUrl}
-		<meta property="og:image" content={member.photoUrl} />
-	{/if}
-</svelte:head>
+<PageMeta
+	title={member.name}
+	description={metaDescription}
+	image={member.photoUrl}
+	imageAlt={member.name}
+	type="profile"
+	jsonLd={personSchema({
+		name: member.name,
+		path: `/team/${member.slug || member.id}`,
+		image: member.photoUrl,
+		description: metaDescription,
+		jobTitle: member.memberships?.[0]?.role,
+		links: (member.links ?? []).map((link) => link.url).filter(Boolean)
+	})}
+/>
 
 <div class="arc-page">
 	<Header />
@@ -101,13 +112,7 @@
 	<main class="arc-shell py-8 sm:py-12">
 		<div class="arc-grid md:grid-cols-6">
 			<section class="bg-[var(--arc-surface)] p-5 sm:p-8 md:col-span-6 md:p-12">
-				<nav class="arc-label">
-					<a href="/team" class="text-[var(--arc-muted)] no-underline hover:text-[var(--arc-accent)]">
-						TEAM
-					</a>
-					<span class="mx-2 text-[var(--arc-faint)]">/</span>
-					<span>{member.name.toUpperCase()}</span>
-				</nav>
+				<Breadcrumbs crumbs={[{ label: "Team", href: "/team" }, { label: member.name }]} />
 
 				<div class="mt-5 flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
 					{#if member.photoUrl}

@@ -105,11 +105,14 @@
 
 @layer components {
     .arc-page {
-        @apply flex min-h-screen flex-col bg-[var(--arc-bg)] text-[var(--arc-ink)];
+        @apply flex min-h-screen flex-col overflow-x-clip bg-[var(--arc-bg)] text-[var(--arc-ink)];
         font-family: var(--font-mono);
         overflow-wrap: break-word;
     }
-    .arc-page > main { @apply w-full flex-1; }
+    .arc-page > main { @apply w-full min-w-0 flex-1; }
+    .arc-page main img,
+    .arc-page main video,
+    .arc-page main iframe { @apply max-w-full; }
     .arc-shell { @apply mx-auto w-full max-w-[1120px] px-4 sm:px-6; }
 
     body:has(.arc-page) { background: var(--arc-bg); }
@@ -122,14 +125,21 @@
     .arc-body { @apply text-[16px] leading-[1.85] font-medium text-[var(--arc-ink-2)]; }
     .arc-note { @apply text-[15px] leading-[1.8] font-medium text-[var(--arc-muted)]; }
 
-    .arc-grid { @apply grid w-full gap-[2px] border-2 border-[var(--arc-line)] bg-[var(--arc-line)]; }
-    .arc-panel { @apply border-2 border-[var(--arc-line)] bg-[var(--arc-surface)]; }
+    .arc-grid { @apply grid w-full grid-cols-1 gap-[2px] border-2 border-[var(--arc-line)] bg-[var(--arc-line)]; }
+    .arc-grid > * { @apply min-w-0; }
+    .arc-panel { @apply min-w-0 border-2 border-[var(--arc-line)] bg-[var(--arc-surface)]; }
     .arc-panel-head { @apply flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--arc-line)] px-4 py-4 sm:gap-4 sm:px-6 sm:py-5; }
 
     .arc-btn { @apply inline-block bg-[var(--arc-accent)] px-6 py-3 text-center text-[13px] font-bold tracking-[0.1em] text-[var(--arc-on-accent)] no-underline hover:bg-[var(--arc-accent-hover)]; }
     .arc-btn-ghost { @apply inline-block border border-[var(--arc-ink)] px-6 py-3 text-center text-[13px] font-bold tracking-[0.1em] text-[var(--arc-ink)] no-underline hover:bg-[var(--arc-ink)] hover:text-[var(--arc-invert-text)]; }
     .arc-btn-small { @apply inline-block border border-[var(--arc-line)] bg-[var(--arc-fill)] px-4 py-2 text-[12px] font-bold tracking-[0.1em] text-[var(--arc-ink)] no-underline hover:border-[var(--arc-accent)] hover:text-[var(--arc-accent)]; }
-    .arc-link { @apply text-[13px] font-bold tracking-[0.08em] text-[var(--arc-accent)] no-underline hover:underline; }
+    .arc-icon-btn { @apply flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-[var(--arc-line)] bg-[var(--arc-surface)] text-[var(--arc-ink)] no-underline shadow-sm hover:border-[var(--arc-accent)] hover:bg-[var(--arc-accent)] hover:text-[var(--arc-on-accent)]; }
+    .arc-tag { @apply inline-flex items-center gap-1 border border-[var(--arc-line)] bg-[var(--arc-surface)] px-2 py-1 text-[11px] font-bold tracking-[0.1em] text-[var(--arc-muted)]; }
+    .arc-tag-accent { @apply inline-flex items-center gap-1 border border-[var(--arc-accent)] bg-[var(--arc-accent)] px-2 py-1 text-[11px] font-bold tracking-[0.1em] text-[var(--arc-on-accent)]; }
+    .arc-input { @apply w-full border border-[var(--arc-line)] bg-[var(--arc-fill)] px-3 py-2.5 text-[15px] font-medium text-[var(--arc-ink)] outline-none placeholder:text-[var(--arc-muted-2)] focus:border-[var(--arc-accent)] focus:ring-0; }
+    .arc-skeleton { @apply animate-pulse bg-[var(--arc-line-soft)]; }
+    .arc-icon-btn-active { @apply border-[var(--arc-accent)] bg-[var(--arc-accent)] text-[var(--arc-on-accent)]; }
+    .arc-link {@apply [overflow-wrap:anywhere] text-[13px] font-bold tracking-[0.08em] text-[var(--arc-accent)] no-underline hover:underline; }
 
     .arc-table { @apply w-full border-collapse text-[15px]; }
     .arc-table-fixed { table-layout: fixed; }

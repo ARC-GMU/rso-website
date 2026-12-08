@@ -4,6 +4,8 @@
 	import Panel from "$lib/theme/Panel.svelte";
 	import MediaTimeline from "$lib/components/MediaTimeline.svelte";
 	import MediaGrid from "$lib/components/MediaGrid.svelte";
+	import Lightbox, { type LightboxImage } from "$lib/theme/Lightbox.svelte";
+	import Skeleton from "$lib/theme/Skeleton.svelte";
 	import { apiRoot } from "$lib/theme/content";
 	import {
 		buildTimeline,
@@ -23,12 +25,32 @@
 	let media = $state<TimelineMedia[]>([]);
 	let loading = $state(true);
 	let activeFilter = $state<MediaFilter>("all");
-	let lightboxItem = $state<TimelineMedia | null>(null);
+	let lightboxIndex = $state<number | null>(null);
 
 	let visibleMedia = $derived(
 		activeFilter === "all" ? media : media.filter((item) => item.kind === activeFilter)
 	);
 	let years = $derived(activeFilter === "all" ? buildTimeline(media) : []);
+
+	let orderedImages = $derived(
+		visibleMedia
+			.filter((item) => item.kind === "image")
+			.sort((a, b) => b.date.getTime() - a.date.getTime())
+	);
+
+	let lightboxImages = $derived<LightboxImage[]>(
+		orderedImages.map((item) => ({
+			src: item.src,
+			alt: item.altText,
+			caption: item.caption,
+			label: formatMediaDate(item).toUpperCase()
+		}))
+	);
+
+	function openImage(item: TimelineMedia) {
+		const index = orderedImages.findIndex((image) => image.src === item.src);
+		lightboxIndex = index === -1 ? null : index;
+	}
 
 	function filterCount(filter: MediaFilter): number {
 		return filter === "all" ? media.length : media.filter((item) => item.kind === filter).length;
@@ -51,13 +73,9 @@
 	});
 </script>
 
-<svelte:window onkeydown={(e) => e.key === "Escape" && (lightboxItem = null)} />
-
 <Page title="Media" heading="Media Gallery">
 	{#if loading}
-		<Panel>
-			<p class="arc-note">Loading...</p>
-		</Panel>
+		<Skeleton variant="tiles" count={8} />
 	{:else}
 		<div class="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap">
 			{#each filters as filter (filter.value)}
@@ -78,44 +96,11 @@
 				<p class="arc-note">Nothing has been shared here yet.</p>
 			</Panel>
 		{:else if activeFilter === "all"}
-			<MediaTimeline {years} onOpenImage={(item) => (lightboxItem = item)} />
+			<MediaTimeline {years} onOpenImage={openImage} />
 		{:else}
-			<MediaGrid items={visibleMedia} onOpenImage={(item) => (lightboxItem = item)} />
+			<MediaGrid items={visibleMedia} onOpenImage={openImage} />
 		{/if}
 	{/if}
 </Page>
 
-{#if lightboxItem}
-	<div
-		class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-		role="dialog"
-		aria-modal="true"
-	>
-		<button
-			class="absolute inset-0 h-full w-full cursor-pointer border-none bg-transparent"
-			aria-label="Close image"
-			onclick={() => (lightboxItem = null)}
-		></button>
-		<button
-			class="absolute top-4 right-4 z-50 cursor-pointer border-none bg-transparent px-3 py-2 text-[13px] font-bold tracking-[0.1em] text-white hover:text-[#a3d9b8]"
-			onclick={() => (lightboxItem = null)}
-		>
-			CLOSE
-		</button>
-		<figure class="pointer-events-none m-0 flex max-w-full flex-col items-center">
-			<img
-				src={lightboxItem.src}
-				alt={lightboxItem.altText}
-				class="max-h-[78vh] w-auto max-w-full object-contain"
-			/>
-			<figcaption class="mt-3 flex max-w-2xl flex-col items-center gap-1 text-center text-white">
-				<span class="text-[12px] font-bold tracking-[0.1em] text-[#a3d9b8]">
-					{formatMediaDate(lightboxItem).toUpperCase()}
-				</span>
-				{#if lightboxItem.caption}
-					<span class="text-[14px]">{lightboxItem.caption}</span>
-				{/if}
-			</figcaption>
-		</figure>
-	</div>
-{/if}
+<Lightbox images={lightboxImages} bind:openIndex={lightboxIndex} />

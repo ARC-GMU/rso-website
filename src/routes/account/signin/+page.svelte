@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { goto } from "$app/navigation";
-	import Page from "$lib/theme/Page.svelte";
-	import Panel from "$lib/theme/Panel.svelte";
+	import AuthShell from "$lib/theme/AuthShell.svelte";
+	import Skeleton from "$lib/theme/Skeleton.svelte";
 	import SignInForm from "$lib/components/SignInForm.svelte";
 	import { loadProfile } from "$lib/memberSession";
 
@@ -18,14 +18,14 @@
 	});
 </script>
 
-<Page title="Sign In" heading="Member Sign In">
+<AuthShell pageTitle="Sign In" heading="Welcome back" subtitle="Sign in to your ARC member account.">
 	{#if checking}
-		<Panel flush>
-			<div class="px-6 py-12 text-center text-[15px] font-medium text-[var(--arc-muted)]">
-				LOADING...
-			</div>
-		</Panel>
+		<Skeleton variant="rows" count={2} />
 	{:else}
 		<SignInForm />
 	{/if}
-</Page>
+
+	{#snippet footer()}
+		New to ARC? <a href="/account/register" class="arc-link text-[14px]">CREATE AN ACCOUNT</a>
+	{/snippet}
+</AuthShell>

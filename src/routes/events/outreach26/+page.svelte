@@ -49,7 +49,7 @@
 	</Panel>
 
 	<Panel title="LOCATION AND PARKING">
-		<div class="grid gap-6 md:grid-cols-2">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 			<div>
 				<div class="arc-label">EVENT ADDRESS</div>
 				<p class="arc-note mt-2">

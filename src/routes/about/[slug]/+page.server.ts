@@ -1,4 +1,4 @@
-import { error } from '@sveltejs/kit';
+import { error, isHttpError } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
 export const prerender = false;
@@ -24,6 +24,7 @@ export const load: PageServerLoad = async ({ params, fetch }) => {
 
 		return { page };
 	} catch (err) {
+		if (isHttpError(err)) throw err;
 		console.error('Error fetching about page:', err);
 		error(500, 'Internal Server Error');
 	}

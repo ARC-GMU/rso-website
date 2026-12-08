@@ -1,7 +1,10 @@
 <script lang="ts">
+	import Skeleton from "$lib/theme/Skeleton.svelte";
 	import { onMount } from "svelte";
 	import { fetchAttendanceHistory, type AttendanceRecord } from "$lib/memberSession";
 	import { formatDuration } from "$lib/duration";
+	import { attendanceStats } from "$lib/attendanceStats";
+	import AttendanceSummary from "$lib/components/AttendanceSummary.svelte";
 
 	let meetings = $state<AttendanceRecord[]>([]);
 	let loading = $state(true);
@@ -17,9 +20,7 @@
 		}
 	});
 
-	const totalMinutes = $derived(
-		meetings.reduce((total, record) => total + (record.durationMinutes ?? 0), 0)
-	);
+	const stats = $derived(attendanceStats(meetings));
 
 	function formatDate(value: string | null) {
 		if (!value) return "";
@@ -40,9 +41,7 @@
 </script>
 
 {#if loading}
-	<div class="px-6 py-12 text-center text-[15px] font-medium text-[var(--arc-muted)]">
-		LOADING...
-	</div>
+	<Skeleton variant="rows" count={4} />
 {:else if errorMessage}
 	<div class="px-4 py-5 sm:px-6 sm:py-6 text-[14px] font-bold text-[var(--arc-warn)]">{errorMessage}</div>
 {:else if meetings.length === 0}
@@ -54,13 +53,10 @@
 	</div>
 {:else}
 	<div class="px-4 py-5 sm:px-6 sm:py-6">
-		<div class="text-[13px] font-bold tracking-[0.08em] text-[var(--arc-muted)]">
-			{meetings.length} MEETING{meetings.length === 1 ? "" : "S"} ATTENDED · {formatDuration(
-				totalMinutes
-			)} LOGGED
-		</div>
+		<AttendanceSummary {stats} />
 
-		<ul class="m-0 mt-4 list-none p-0">
+		<div class="arc-label mt-8 text-[11px]">HISTORY</div>
+		<ul class="m-0 mt-2 list-none p-0">
 			{#each meetings as record (record.id)}
 				<li
 					class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--arc-line-soft)] py-3 last:border-b-0"

@@ -258,6 +258,8 @@ export type ProjectUpdate = {
 	authorClubId?: string;
 	authorMemberId?: string;
 	authorPhotoUrl?: string;
+	authorSubTeamId?: string;
+	authorSubTeamSlug?: string;
 	postedAt: string;
 };
 
@@ -273,6 +275,7 @@ export async function postProjectUpdate(update: {
 	title: string;
 	body: string;
 	images: string[];
+	authorSubTeamId: string;
 }) {
 	return (await send("/public/members/me/project-updates", {
 		method: "POST",
@@ -283,7 +286,7 @@ export async function postProjectUpdate(update: {
 
 export async function editProjectUpdate(
 	id: string,
-	update: { title: string; body: string; images: string[] }
+	update: { title: string; body: string; images: string[]; authorSubTeamId: string }
 ) {
 	await send(`/public/members/me/project-updates?id=${encodeURIComponent(id)}`, {
 		method: "PUT",

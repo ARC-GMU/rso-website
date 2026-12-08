@@ -1,21 +1,51 @@
-import type { PageServerLoad } from './$types';
+import { apiRoot } from "$lib/theme/content";
+import { loadFaqs } from "$lib/faq";
+import { loadSubTeams } from "$lib/subTeams";
+import { fetchDiscordMemberCount } from "$lib/discord";
+import type { PageServerLoad } from "./$types";
 
 export const prerender = false;
 
-type FAQ = { question: string; answer: string };
+type AboutPageSummary = {
+	title: string;
+	slug: string;
+	excerpt: string;
+	updatedAt?: string;
+	createdAt?: string;
+};
+
+async function fetchJson(fetcher: typeof fetch, path: string): Promise<any> {
+	try {
+		const res = await fetcher(`${apiRoot}${path}`, { cache: "no-store" });
+		return res.ok ? await res.json() : null;
+	} catch (error) {
+		console.error(`Error fetching ${path}:`, error);
+		return null;
+	}
+}
 
 export const load: PageServerLoad = async ({ fetch }) => {
-	try {
-		const [pagesRes, faqRes] = await Promise.all([
-			fetch('https://manage.autonomousrobotics.club/api/public/club/about-pages'),
-			fetch('https://manage.autonomousrobotics.club/api/public/club/about-faq')
-		]);
-		const pages = pagesRes.ok ? await pagesRes.json() : [];
-		const faqData = faqRes.ok ? await faqRes.json() : { faqs: [] };
+	const [about, pages, faqs, projects, subTeams, events, discordMembers] = await Promise.all([
+		fetchJson(fetch, "/public/club/about"),
+		fetchJson(fetch, "/public/club/about-pages"),
+		loadFaqs(fetch),
+		fetchJson(fetch, "/public/club/projects"),
+		loadSubTeams(fetch),
+		fetchJson(fetch, "/public/club/events"),
+		fetchDiscordMemberCount(fetch)
+	]);
 
-		return { pages: pages || [], faqs: (faqData.faqs || []) as FAQ[] };
-	} catch (error) {
-		console.error('Error fetching about pages:', error);
-		return { pages: [], faqs: [] as FAQ[] };
-	}
+	return {
+		missionStatement: (about?.missionStatement ?? "") as string,
+		whatWeDo: (about?.whatWeDo ?? "") as string,
+		location: (about?.location ?? "") as string,
+		schedule: (events?.schedule ?? []) as { day: string; time: string }[],
+		pages: (Array.isArray(pages) ? pages : []) as AboutPageSummary[],
+		faqs,
+		stats: {
+			projects: Array.isArray(projects) ? projects.length : 0,
+			subTeams: subTeams.length,
+			members: discordMembers || Number(about?.memberCount ?? 0)
+		}
+	};
 };

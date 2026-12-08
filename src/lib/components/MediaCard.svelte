@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { optimizedImage } from "$lib/image";
 	import { formatMediaDate, type TimelineMedia } from "$lib/mediaTimeline";
 
 	let { item, onOpenImage }: {
@@ -15,7 +16,7 @@
 			aria-label="Open {item.altText}"
 		>
 			<img
-				src={item.src}
+				src={optimizedImage(item.src, 640)}
 				alt={item.altText}
 				class="h-48 w-full object-cover sm:h-52"
 				loading="lazy"

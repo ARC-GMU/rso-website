@@ -45,81 +45,81 @@
 	}
 </script>
 
-<div class="flex flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6">
+<div class="flex flex-col gap-4 p-4 sm:p-6">
 	{#if errorMessage}
-		<div class="text-[14px] font-bold text-[var(--arc-warn)]">{errorMessage}</div>
+		<div class="inline-flex items-center gap-1 text-[13px] font-bold text-[var(--arc-warn)]">
+			<Icon icon="mdi:alert-circle-outline" class="text-base" />
+			{errorMessage}
+		</div>
 	{/if}
 
-	<div class="flex flex-col gap-3 border border-[var(--arc-line)] bg-[var(--arc-fill)] p-5">
-		<div class="arc-label">ADD TO YOUR PROFILE</div>
-		<p class="arc-note m-0">
-			Images and videos of what you have built. {gallery.length} of {MAX_ITEMS} used.
-		</p>
-
+	<div class="flex flex-col gap-2 sm:flex-row">
 		<input
-			class="w-full border border-[var(--arc-line)] bg-[var(--arc-surface)] px-4 py-3 text-[15px] font-medium text-[var(--arc-ink)] outline-none focus:border-[var(--arc-accent)]"
+			class="arc-input min-w-0 flex-1"
 			type="text"
 			bind:value={caption}
 			maxlength="200"
-			placeholder="Caption (optional)"
+			placeholder="Caption for the next upload (optional)"
+			aria-label="Caption"
 		/>
-
 		<button
-			class="arc-btn cursor-pointer disabled:opacity-60"
+			class="arc-btn inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 px-5 py-2.5 disabled:opacity-60"
 			onclick={() => fileInput?.click()}
 			disabled={uploading || full}
 		>
-			<Icon icon="mdi:upload" class="inline-block align-text-bottom" />
-			{uploading ? "UPLOADING..." : full ? "PROFILE FULL" : "UPLOAD IMAGE OR VIDEO"}
+			<Icon icon={uploading ? "mdi:loading" : "mdi:upload"} class="text-base {uploading ? 'animate-spin' : ''}" />
+			{uploading ? "UPLOADING" : full ? "PROFILE FULL" : "UPLOAD"}
 		</button>
-
-		{#if uploading}
-			<UploadProgress percent={uploadPercent} />
-		{/if}
-
-		<input
-			bind:this={fileInput}
-			type="file"
-			accept="image/*,video/*"
-			class="hidden"
-			onchange={handleFile}
-		/>
+		<input bind:this={fileInput} type="file" accept="image/*,video/*" class="hidden" onchange={handleFile} />
 	</div>
 
+	<div class="flex items-center justify-between gap-3 text-[12px] text-[var(--arc-muted-2)]">
+		<span>Images and videos show on your public profile.</span>
+		<span class="shrink-0 font-bold">{gallery.length}/{MAX_ITEMS}</span>
+	</div>
+
+	{#if uploading}
+		<UploadProgress percent={uploadPercent} />
+	{/if}
+
 	{#if gallery.length === 0}
-		<div class="flex flex-col items-center gap-3 py-8 text-center">
-			<Icon icon="mdi:image-multiple-outline" class="text-5xl text-[var(--arc-faint)]" />
-			<p class="m-0 max-w-[420px] text-[15px] leading-[1.7] text-[var(--arc-muted)]">
-				Nothing here yet. Anything you upload shows on your public profile.
-			</p>
+		<div class="flex flex-col items-center gap-2 border border-dashed border-[var(--arc-line)] px-6 py-10 text-center">
+			<Icon icon="mdi:image-multiple-outline" class="text-4xl text-[var(--arc-line)]" />
+			<p class="arc-note m-0 text-[14px]">Nothing uploaded yet.</p>
 		</div>
 	{:else}
-		<div class="grid gap-4 sm:grid-cols-2">
+		<div class="grid grid-cols-3 gap-2 sm:grid-cols-4">
 			{#each gallery as item (item.url)}
-				<div class="flex flex-col border border-[var(--arc-line)] bg-[var(--arc-surface)]">
+				<figure class="group relative m-0 overflow-hidden border border-[var(--arc-line)] bg-black">
 					{#if item.type === "video"}
-						<!-- svelte-ignore a11y_media_has_caption -->
-						<video src={item.url} controls class="h-44 w-full bg-black object-contain"></video>
+						<video src={item.url} preload="metadata" muted class="aspect-square w-full object-cover"></video>
+						<span class="pointer-events-none absolute top-2 left-2 flex h-6 w-6 items-center justify-center bg-black/60 text-white">
+							<Icon icon="mdi:play" class="text-sm" />
+						</span>
 					{:else}
 						<img
 							src={item.url}
 							alt={item.caption || "Member upload"}
-							class="h-44 w-full object-cover"
+							class="aspect-square w-full object-cover"
 							loading="lazy"
 							decoding="async"
 						/>
 					{/if}
-
-					<div class="flex items-center justify-between gap-3 p-4">
-						<span class="min-w-0 flex-1 text-[14px] font-medium text-[var(--arc-muted)]">
-							{item.caption || (item.type === "video" ? "Video" : "Image")}
-						</span>
-						<button class="arc-btn-small cursor-pointer" onclick={() => remove(item)}>
-							<Icon icon="mdi:trash-can-outline" class="inline-block align-text-bottom" />
-							REMOVE
-						</button>
-					</div>
-				</div>
+					{#if item.caption}
+						<figcaption class="absolute inset-x-0 bottom-0 truncate bg-black/60 px-2 py-1 text-[11px] text-white">
+							{item.caption}
+						</figcaption>
+					{/if}
+					<button
+						type="button"
+						class="absolute top-2 right-2 flex h-7 w-7 cursor-pointer items-center justify-center border-none bg-black/60 text-white transition-opacity hover:bg-[var(--arc-warn)] focus:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+						aria-label="Remove"
+						title="Remove"
+						onclick={() => remove(item)}
+					>
+						<Icon icon="mdi:trash-can-outline" class="text-sm" />
+					</button>
+				</figure>
 			{/each}
 		</div>
 	{/if}

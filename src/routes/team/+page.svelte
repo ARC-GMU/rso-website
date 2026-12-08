@@ -1,9 +1,14 @@
 <script lang="ts">
+	import { optimizedImage } from "$lib/image";
 	import { onMount } from "svelte";
 	import Icon from "@iconify/svelte";
 	import Page from "$lib/theme/Page.svelte";
 	import Panel from "$lib/theme/Panel.svelte";
+	import Skeleton from "$lib/theme/Skeleton.svelte";
 	import { apiRoot, discordUrl, mason360Url } from "$lib/theme/content";
+	import { loadSubTeams, subTeamHref, type SubTeam } from "$lib/subTeams";
+
+	type MemberSubTeam = { name: string; href: string };
 
 	type TeamLink = { type: string; url: string; icon?: string; label?: string };
 	type TeamMember = {
@@ -23,7 +28,26 @@
 	}
 
 	let teams = $state<Team[]>([]);
+	let subTeamsByName = $state(new Map<string, MemberSubTeam[]>());
 	let loading = $state(true);
+
+	function indexSubTeams(subTeams: SubTeam[]): Map<string, MemberSubTeam[]> {
+		const index = new Map<string, MemberSubTeam[]>();
+		for (const subTeam of subTeams) {
+			for (const person of subTeam.members) {
+				const key = person.name.trim().toLowerCase();
+				if (!key) continue;
+				const list = index.get(key) ?? [];
+				list.push({ name: subTeam.name, href: subTeamHref(subTeam) });
+				index.set(key, list);
+			}
+		}
+		return index;
+	}
+
+	function memberSubTeams(member: TeamMember): MemberSubTeam[] {
+		return subTeamsByName.get(member.name.trim().toLowerCase()) ?? [];
+	}
 
 	const linkIcons: Record<string, string> = {
 		linkedin: "mdi:linkedin",
@@ -43,10 +67,14 @@
 
 	onMount(async () => {
 		try {
-			const res = await fetch(`${apiRoot}/roster`, { cache: "no-store" });
+			const [res, subTeams] = await Promise.all([
+				fetch(`${apiRoot}/roster`, { cache: "no-store" }),
+				loadSubTeams(fetch)
+			]);
 			if (res.ok) {
 				teams = await res.json();
 			}
+			subTeamsByName = indexSubTeams(subTeams);
 		} catch (e) {
 			console.error("Error fetching roster:", e);
 		} finally {
@@ -55,10 +83,10 @@
 	});
 </script>
 
-<Page title="Team" heading="Team Roster">
+<Page title="Team" heading="Team Roster" description="Meet the officers and members of the Autonomous Robotics Club.">
 	{#if loading}
 		<Panel>
-			<p class="arc-note">Loading...</p>
+			<Skeleton variant="cards" count={6} />
 		</Panel>
 	{:else if teams.length === 0}
 		<Panel>
@@ -79,7 +107,7 @@
 							>
 								{#if member.photoUrl}
 									<img
-										src={member.photoUrl}
+										src={optimizedImage(member.photoUrl, 384)}
 										alt={member.name}
 										class="h-36 w-36 rounded-2xl border border-[var(--arc-line)] object-cover sm:h-40 sm:w-40"
 										loading="lazy"
@@ -99,6 +127,18 @@
 									{/if}
 								</div>
 							</svelte:element>
+							{#if memberSubTeams(member).length > 0}
+								<div class="flex flex-wrap justify-center gap-1.5">
+									{#each memberSubTeams(member) as subTeam (subTeam.href)}
+										<a
+											href={subTeam.href}
+											class="arc-tag no-underline hover:border-[var(--arc-accent)] hover:text-[var(--arc-accent)]"
+										>
+											{subTeam.name.toUpperCase()}
+										</a>
+									{/each}
+								</div>
+							{/if}
 							{#if member.contact || (member.links && member.links.length > 0)}
 								<div class="flex flex-wrap items-center justify-center gap-1">
 									{#if member.contact}

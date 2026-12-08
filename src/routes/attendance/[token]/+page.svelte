@@ -105,7 +105,7 @@
 		"w-full border border-[var(--arc-line)] bg-[var(--arc-surface)] px-4 py-3 text-[16px] font-medium text-[var(--arc-ink)] outline-none focus:border-[var(--arc-accent)]";
 </script>
 
-<Page title="Meeting Sign In" heading="Meeting Sign In">
+<Page title="Meeting Sign In" heading="Meeting Sign In" noindex>
 	{#if signedInAs}
 		<Panel flush>
 			<div class="flex flex-col items-center gap-4 px-6 py-12 text-center">

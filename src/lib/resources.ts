@@ -1,39 +1,8 @@
 import { apiRoot } from "$lib/theme/content";
+import { buildResourceTree, type ResourceFolder, type ResourceItem } from "$lib/resourceTree";
 
-export type ResourceLink = {
-	title: string;
-	description: string;
-	url: string;
-	category?: string;
-};
-
-export type ResourceFile = {
-	name: string;
-	description: string;
-	src: string;
-	size: string;
-};
-
-export type ResourceCategory = {
-	slug: string;
-	name: string;
-	kind: "links" | "files";
-	count: number;
-	links: ResourceLink[];
-	files: ResourceFile[];
-};
-
-export const FILES_SLUG = "files";
-
-const UNCATEGORIZED = "Links";
-
-export function resourceSlug(name: string): string {
-	return name
-		.toLowerCase()
-		.trim()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "");
-}
+const fallbackLinkFolder = "Links";
+const fallbackFileFolder = "Files";
 
 function formatBytes(bytes: number): string {
 	if (bytes < 1024) return `${bytes} B`;
@@ -41,64 +10,42 @@ function formatBytes(bytes: number): string {
 	return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function linkCategories(links: ResourceLink[]): ResourceCategory[] {
-	const groups = new Map<string, ResourceLink[]>();
+function fileExtension(name: string): string {
+	return name.includes(".") ? (name.split(".").pop() ?? "").toUpperCase() : "";
+}
 
-	for (const link of links) {
-		const name = link.category?.trim() || UNCATEGORIZED;
-		const existing = groups.get(name);
-		if (existing) {
-			existing.push(link);
-		} else {
-			groups.set(name, [link]);
-		}
-	}
+function linkItems(links: any[]): ResourceItem[] {
+	return links.map((link, index) => ({
+		id: `link-${link.id ?? index}`,
+		kind: "link",
+		title: link.title ?? "",
+		description: link.description ?? "",
+		href: link.url ?? "",
+		size: "",
+		extension: "",
+		folderPath: (link.category ?? "").trim() || fallbackLinkFolder
+	}));
+}
 
-	return [...groups.entries()]
-		.map(([name, grouped]) => ({
-			slug: resourceSlug(name),
-			name,
-			kind: "links" as const,
-			count: grouped.length,
-			links: grouped,
-			files: []
-		}))
-		.sort((a, b) => {
-			if (a.name === UNCATEGORIZED) return 1;
-			if (b.name === UNCATEGORIZED) return -1;
-			return a.name.localeCompare(b.name);
+function fileItems(media: any[]): ResourceItem[] {
+	return media
+		.filter((item) => item.category === "resource")
+		.map((item) => {
+			const extension = fileExtension(item.originalName ?? "");
+			return {
+				id: `file-${item.id ?? item.filename}`,
+				kind: "file",
+				title: (item.originalName ?? "").replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+				description: extension ? `${extension} file` : "",
+				href: item.url,
+				size: formatBytes(item.size || 0),
+				extension,
+				folderPath: (item.folder ?? "").trim() || fallbackFileFolder
+			};
 		});
 }
 
-function filesCategory(media: any[]): ResourceCategory | null {
-	const files: ResourceFile[] = media
-		.filter((item) => item.category === "resource")
-		.map((item) => {
-			const extension = item.originalName.split(".").pop()?.toUpperCase() || "FILE";
-			return {
-				name: item.originalName.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
-				description: `${extension} file`,
-				src: item.url,
-				size: formatBytes(item.size || 0)
-			};
-		})
-		.sort((a, b) => a.name.localeCompare(b.name));
-
-	if (files.length === 0) return null;
-
-	return {
-		slug: FILES_SLUG,
-		name: "Files",
-		kind: "files",
-		count: files.length,
-		links: [],
-		files
-	};
-}
-
-export async function loadResourceCategories(
-	fetcher: typeof fetch
-): Promise<ResourceCategory[]> {
+export async function loadResourceTree(fetcher: typeof fetch): Promise<ResourceFolder> {
 	try {
 		const [mediaRes, linksRes] = await Promise.all([
 			fetcher(`${apiRoot}/public/media`),
@@ -108,12 +55,9 @@ export async function loadResourceCategories(
 		const media = mediaRes.ok ? ((await mediaRes.json()).media ?? []) : [];
 		const links = linksRes.ok ? await linksRes.json() : [];
 
-		const categories = linkCategories(links);
-		const files = filesCategory(media);
-
-		return files ? [...categories, files] : categories;
+		return buildResourceTree([...linkItems(Array.isArray(links) ? links : []), ...fileItems(media)]);
 	} catch (error) {
 		console.error("Error fetching resources:", error);
-		return [];
+		return buildResourceTree([]);
 	}
 }

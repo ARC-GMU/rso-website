@@ -15,24 +15,12 @@
 </script>
 
 <svelte:head>
-	<title>Autonomous Robotics Club (ARC)</title>
-	<meta
-		name="description"
-		content="Official website for the Autonomous Robotics Club (ARC) team. Developing collaborative autonomous UAV and UGV systems for GPS-denied environments."
-	/>
 	<meta
 		name="keywords"
 		content="Autonomous, Robotics, Club, ARC, UAV, UGV, Autonomous Vehicles, Robotics"
 	/>
-	<meta property="og:title" content="Autonomous Robotics Club (ARC)" />
-	<meta
-		property="og:description"
-		content="Official website for the Autonomous Robotics Club (ARC) team."
-	/>
-	<meta property="og:image" content="/logos/logooo.png" />
-	<meta property="og:url" content="https://rdc-gmu.github.io/" />
-	<meta name="twitter:card" content="summary" />
 	<link rel="icon" href="/logos/logooo.png" />
+	<link rel="alternate" type="application/rss+xml" title="Autonomous Robotics Club" href="/rss.xml" />
 	<script
 		defer
 		src="https://umami.sirblob.co/script.js"

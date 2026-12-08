@@ -2,6 +2,7 @@
 	import Icon from "@iconify/svelte";
 	import Page from "$lib/theme/Page.svelte";
 	import Panel from "$lib/theme/Panel.svelte";
+	import AvatarStack from "$lib/components/AvatarStack.svelte";
 	import { defaultSubTeamIcon, subTeamHref, type SubTeam } from "$lib/subTeams";
 	import type { PageData } from "./$types";
 
@@ -14,50 +15,47 @@
 	}
 </script>
 
-<Page title="Sub Teams" heading="Sub Teams">
+<Page
+	title="Sub Teams"
+	heading="Sub Teams"
+	description="The groups inside the Autonomous Robotics Club and what each one builds."
+	crumbs={[{ label: "Team", href: "/team" }, { label: "Sub Teams" }]}
+>
 	{#if subTeams.length === 0}
 		<Panel>
 			<p class="arc-note">No sub teams have been set up yet.</p>
 		</Panel>
 	{:else}
-		<Panel title="OUR SUB TEAMS">
-			<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-				{#each subTeams as team (team.id)}
-					<a
-						href={subTeamHref(team)}
-						class="flex min-w-0 flex-col border border-[var(--arc-line)] bg-[var(--arc-fill)] no-underline hover:border-[var(--arc-accent)]"
-					>
-						<div class="flex flex-1 flex-col p-6">
-							<Icon
-								icon={team.icon || defaultSubTeamIcon}
-								class="mb-4 text-3xl text-[var(--arc-accent)]"
-							/>
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{#each subTeams as team (team.id)}
+				<a
+					href={subTeamHref(team)}
+					class="group flex min-w-0 flex-col gap-3 border-2 border-[var(--arc-line)] bg-[var(--arc-surface)] p-5 no-underline hover:border-[var(--arc-accent)]"
+				>
+					<div class="flex items-center gap-3">
+						<span
+							class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--arc-accent)] text-[var(--arc-on-accent)]"
+						>
+							<Icon icon={team.icon || defaultSubTeamIcon} class="text-xl" />
+						</span>
+						<span class="min-w-0 flex-1 truncate text-[16px] font-bold text-[var(--arc-ink)] group-hover:text-[var(--arc-accent)]">
+							{team.name}
+						</span>
+						<Icon icon="mdi:chevron-right" class="shrink-0 text-lg text-[var(--arc-faint)] group-hover:text-[var(--arc-accent)]" />
+					</div>
 
-							<div class="arc-h3 text-[17px] text-[var(--arc-ink)]">
-								{team.name.toUpperCase()}
-							</div>
+					{#if team.description}
+						<p class="arc-note m-0 line-clamp-2 text-[14px] leading-[1.6]">{team.description}</p>
+					{/if}
 
-							{#if team.description}
-								<p class="arc-note mt-2 line-clamp-3 flex-1">{team.description}</p>
-							{:else}
-								<div class="flex-1"></div>
-							{/if}
-
-							<div class="arc-note mt-3">
-								{countLabel(team.members.length, "member")} · {countLabel(
-									team.projects.length,
-									"project"
-								)}
-							</div>
-
-							<span class="arc-link mt-4 inline-flex items-center gap-1">
-								VIEW SUB TEAM
-								<Icon icon="mdi:chevron-right" class="text-base" />
-							</span>
-						</div>
-					</a>
-				{/each}
-			</div>
-		</Panel>
+					<div class="mt-auto flex items-center justify-between gap-3 border-t border-[var(--arc-line-soft)] pt-3">
+						<AvatarStack people={team.members} />
+						<span class="shrink-0 text-[12px] font-bold text-[var(--arc-muted-2)]">
+							{countLabel(team.members.length, "member")} / {countLabel(team.projects.length, "project")}
+						</span>
+					</div>
+				</a>
+			{/each}
+		</div>
 	{/if}
 </Page>

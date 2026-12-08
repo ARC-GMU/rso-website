@@ -1,8 +1,11 @@
 <script lang="ts">
+	import { optimizedImage } from "$lib/image";
 	import { page } from "$app/state";
 	import { afterNavigate } from "$app/navigation";
 	import Icon from "@iconify/svelte";
 	import { discordUrl, navLinks } from "$lib/theme/content";
+	import SearchPalette from "$lib/theme/SearchPalette.svelte";
+	import { openSearchPalette } from "$lib/searchPalette";
 
 	let menuOpen = $state(false);
 
@@ -40,12 +43,16 @@
 			<div class="flex shrink-0 lg:flex-1">
 				<a href="/" class="no-underline" aria-label="Autonomous Robotics Club home">
 					<img
-						src="/logos/arcc.png"
+						src={optimizedImage("/logos/arcc.png", 384)}
+						width="100"
+						height="32"
 						alt="Autonomous Robotics Club (ARC)"
 						class="arc-logo-light h-8 w-auto"
 					/>
 					<img
-						src="/logos/arcc_light.png"
+						src={optimizedImage("/logos/arcc_light.png", 384)}
+						width="100"
+						height="32"
 						alt="Autonomous Robotics Club (ARC)"
 						class="arc-logo-dark h-8 w-auto"
 					/>
@@ -68,6 +75,18 @@
 			</nav>
 
 			<div class="ml-auto flex shrink-0 items-center justify-end gap-3 lg:ml-0 lg:flex-1">
+				<button
+					type="button"
+					aria-label="Search the site"
+					title="Search (Ctrl K)"
+					class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-[var(--arc-line)] text-[var(--arc-ink)] hover:border-[var(--arc-accent)] hover:text-[var(--arc-accent)]"
+					onclick={() => {
+						menuOpen = false;
+						openSearchPalette();
+					}}
+				>
+					<Icon icon="mdi:magnify" class="text-xl" />
+				</button>
 				<a
 					href={discordUrl}
 					target="_blank"
@@ -115,3 +134,5 @@
 		</nav>
 	{/if}
 </header>
+
+<SearchPalette />

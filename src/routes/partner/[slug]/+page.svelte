@@ -1,7 +1,11 @@
 <script lang="ts">
+	import { optimizedImage } from "$lib/image";
 	import Icon from "@iconify/svelte";
 	import Header from "$lib/theme/Header.svelte";
 	import Footer from "$lib/theme/Footer.svelte";
+	import PageMeta from "$lib/theme/PageMeta.svelte";
+	import { partnerSchema } from "$lib/structuredData";
+	import Breadcrumbs from "$lib/theme/Breadcrumbs.svelte";
 	import { socialIcon, socialLabel, socialColor, type SocialLink } from "$lib/theme/content";
 
 	type PartnerContact = {
@@ -33,17 +37,23 @@
 	let metaDescription = $derived(
 		partner.bio
 			? stripHtml(partner.bio).slice(0, 200)
-			: `${partner.name} — an Autonomous Robotics Club partner.`
+			: `${partner.name} partners with the Autonomous Robotics Club at George Mason University.`
 	);
 </script>
 
-<svelte:head>
-	<title>{partner.name} - Autonomous Robotics Club</title>
-	<meta name="description" content={metaDescription} />
-	{#if partner.imageUrl}
-		<meta property="og:image" content={partner.imageUrl} />
-	{/if}
-</svelte:head>
+<PageMeta
+	title={partner.name}
+	description={metaDescription}
+	image={partner.imageUrl}
+	imageAlt="{partner.name} logo"
+	jsonLd={partnerSchema({
+		name: partner.name,
+		path: `/partner/${partner.slug}`,
+		image: partner.imageUrl,
+		url: partner.url,
+		description: metaDescription
+	})}
+/>
 
 <div class="arc-page">
 	<Header />
@@ -51,20 +61,14 @@
 	<main class="arc-shell py-8 sm:py-12">
 		<div class="arc-grid md:grid-cols-6">
 			<section class="bg-[var(--arc-surface)] p-5 sm:p-8 md:col-span-6 md:p-12">
-				<nav class="arc-label">
-					<a href="/partners" class="text-[var(--arc-muted)] no-underline hover:text-[var(--arc-accent)]">
-						PARTNERS
-					</a>
-					<span class="mx-2 text-[var(--arc-faint)]">/</span>
-					<span>{partner.name.toUpperCase()}</span>
-				</nav>
+				<Breadcrumbs crumbs={[{ label: "Partners", href: "/partners" }, { label: partner.name }]} />
 
 				<div class="mt-5 flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
 					<div
 						class="flex h-32 w-32 flex-shrink-0 items-center justify-center rounded-2xl border border-[var(--arc-line)] bg-[var(--arc-fill)] p-4 sm:h-40 sm:w-40"
 					>
 						{#if partner.imageUrl}
-							<img src={partner.imageUrl} alt={partner.name} class="max-h-full max-w-full object-contain" />
+							<img src={optimizedImage(partner.imageUrl, 384)} alt={partner.name} class="max-h-full max-w-full object-contain" decoding="async" />
 						{:else}
 							<Icon icon="mdi:handshake-outline" class="h-16 w-16 text-[var(--arc-line)]" />
 						{/if}

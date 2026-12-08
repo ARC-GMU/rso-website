@@ -5,7 +5,7 @@ import type { PageServerLoad } from "./$types";
 export const prerender = false;
 
 export const load: PageServerLoad = async ({ params, fetch }) => {
-	const res = await fetch(`${apiRoot}/public/club/projects?slug=${params.slug}`, {
+	const res = await fetch(`${apiRoot}/public/club/projects?slug=${encodeURIComponent(params.slug)}`, {
 		cache: "no-store"
 	});
 	if (!res.ok) {

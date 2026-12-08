@@ -25,11 +25,14 @@ export type Project = {
 	external?: boolean;
 	externalUrl?: string;
 	status?: "active" | "completed";
+	lookingForMembers?: boolean;
+	competition?: boolean;
+	createdAt?: string;
 };
 
 export type SocialLink = { type: string; url: string; icon?: string; label?: string };
 
-export type Sponsor = { name: string; imageUrl: string };
+export type Sponsor = { name: string; imageUrl: string; tier?: string; url?: string };
 
 export type PartnerContact = {
 	name: string;
@@ -59,9 +62,16 @@ export type ClubContent = {
 	sponsors: Sponsor[];
 	partners: Partner[];
 	projects: Project[];
+	memberCount: number;
 };
 
 export const apiRoot = "https://manage.autonomousrobotics.club/api";
+
+export const siteUrl = "https://gmu.autonomousrobotics.club";
+export const siteName = "Autonomous Robotics Club";
+export const defaultDescription =
+	"Official website for the Autonomous Robotics Club (ARC) at George Mason University. Developing collaborative autonomous UAV and UGV systems for GPS-denied environments.";
+export const defaultShareImage = "/logos/logooo.png";
 
 export const discordUrl = "https://discord.gg/zn93yRNZGb";
 export const mason360Url = "https://mason360.gmu.edu/ARC/club_signup";
@@ -86,7 +96,8 @@ export const emptyContent: ClubContent = {
 	socialLinks: [],
 	sponsors: [],
 	partners: [],
-	projects: []
+	projects: [],
+	memberCount: 0
 };
 
 const socialIcons: Record<string, string> = {
@@ -140,7 +151,8 @@ export async function loadClubContent(): Promise<ClubContent> {
 			socialLinks: about?.socialLinks ?? [],
 			sponsors: about?.sponsors ?? [],
 			partners: about?.partners ?? [],
-			projects: projects ?? []
+			projects: projects ?? [],
+			memberCount: Number(about?.memberCount ?? 0)
 		};
 	} catch (e) {
 		console.error("Error fetching club content:", e);

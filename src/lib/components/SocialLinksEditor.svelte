@@ -1,11 +1,8 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
-	import { LINK_TYPES, emptySocialLink, type SocialLink } from "$lib/socialLink";
+	import { LINK_TYPES, emptySocialLink, socialLinkIcon, type SocialLink } from "$lib/socialLink";
 
 	let { links = $bindable() }: { links: SocialLink[] } = $props();
-
-	const inputClass =
-		"w-full border border-[var(--arc-line)] bg-[var(--arc-surface)] px-4 py-3 text-[16px] font-medium text-[var(--arc-ink)] outline-none focus:border-[var(--arc-accent)]";
 
 	function addLink() {
 		links = [...links, emptySocialLink()];
@@ -16,52 +13,45 @@
 	}
 </script>
 
-<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
 	{#each links as link, index}
-		<div class="flex flex-col gap-3 border border-[var(--arc-line)] p-4 sm:flex-row sm:items-end">
-			<label class="flex flex-col gap-2 sm:w-[170px]">
-				<span class="arc-label">TYPE</span>
-				<select class={inputClass} bind:value={link.type}>
-					{#each LINK_TYPES as option}
-						<option value={option.value}>{option.label}</option>
-					{/each}
-				</select>
-			</label>
-
+		<div class="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+			<span class="flex h-[42px] w-[42px] shrink-0 items-center justify-center border border-[var(--arc-line)] bg-[var(--arc-surface)] text-[var(--arc-accent)]">
+				<Icon icon={socialLinkIcon(link)} class="text-lg" />
+			</span>
+			<select class="arc-input w-auto min-w-[130px] flex-1 sm:flex-none" bind:value={link.type} aria-label="Link type">
+				{#each LINK_TYPES as option}
+					<option value={option.value}>{option.label}</option>
+				{/each}
+			</select>
 			{#if link.type === "custom"}
-				<label class="flex flex-col gap-2 sm:w-[170px]">
-					<span class="arc-label">LABEL</span>
-					<input class={inputClass} type="text" bind:value={link.label} placeholder="Portfolio" />
-				</label>
+				<input class="arc-input w-full sm:w-[140px]" type="text" bind:value={link.label} placeholder="Label" aria-label="Link label" />
 			{/if}
-
-			<label class="flex min-w-0 flex-1 flex-col gap-2">
-				<span class="arc-label">URL</span>
-				<input
-					class={inputClass}
-					type="text"
-					bind:value={link.url}
-					placeholder="https://github.com/you"
-				/>
-			</label>
-
+			<input
+				class="arc-input min-w-0 flex-[2]"
+				type="text"
+				bind:value={link.url}
+				placeholder="https://github.com/you"
+				aria-label="Link URL"
+			/>
 			<button
-				class="arc-btn-ghost cursor-pointer sm:w-auto"
 				type="button"
+				class="arc-icon-btn h-[42px] w-[42px]"
+				aria-label="Remove link"
+				title="Remove"
 				onclick={() => removeLink(index)}
 			>
-				<Icon icon="mdi:close" class="inline-block align-text-bottom" /> REMOVE
+				<Icon icon="mdi:close" class="text-base" />
 			</button>
 		</div>
 	{/each}
 
-	{#if links.length === 0}
-		<p class="m-0 text-[15px] leading-[1.7] text-[var(--arc-muted)]">
-			No links yet. Add your GitHub, LinkedIn, or anything else you want on your profile.
-		</p>
-	{/if}
-
-	<button class="arc-btn-ghost cursor-pointer self-start" type="button" onclick={addLink}>
-		<Icon icon="mdi:plus" class="inline-block align-text-bottom" /> ADD LINK
+	<button
+		class="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-[var(--arc-line)] bg-transparent py-2.5 text-[12px] font-bold tracking-[0.08em] text-[var(--arc-muted)] hover:border-[var(--arc-accent)] hover:text-[var(--arc-accent)]"
+		type="button"
+		onclick={addLink}
+	>
+		<Icon icon="mdi:plus" class="text-base" />
+		ADD LINK
 	</button>
 </div>
