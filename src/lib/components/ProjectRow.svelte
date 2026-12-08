@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
-	import { optimizedImage } from "$lib/image";
 
 	let {
 		name,
@@ -28,7 +27,7 @@
 >
 	{#if image}
 		<img
-			src={optimizedImage(image, 256)}
+			src={image}
 			alt=""
 			class="h-12 w-16 shrink-0 border border-[var(--arc-line)] object-cover"
 			loading="lazy"

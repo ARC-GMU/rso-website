@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { optimizedImage } from "$lib/image";
 	import Icon from "@iconify/svelte";
 	import Header from "$lib/theme/Header.svelte";
 	import Footer from "$lib/theme/Footer.svelte";
@@ -68,7 +67,7 @@
 						class="flex h-32 w-32 flex-shrink-0 items-center justify-center rounded-2xl border border-[var(--arc-line)] bg-[var(--arc-fill)] p-4 sm:h-40 sm:w-40"
 					>
 						{#if partner.imageUrl}
-							<img src={optimizedImage(partner.imageUrl, 384)} alt={partner.name} class="max-h-full max-w-full object-contain" decoding="async" />
+							<img src={partner.imageUrl} alt={partner.name} class="max-h-full max-w-full object-contain" decoding="async" />
 						{:else}
 							<Icon icon="mdi:handshake-outline" class="h-16 w-16 text-[var(--arc-line)]" />
 						{/if}

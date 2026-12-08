@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
-	import { optimizedImage } from "$lib/image";
 
 	let {
 		images,
@@ -27,7 +26,7 @@
 				onclick={() => onOpenImage(index)}
 			>
 				<img
-					src={optimizedImage(image, 640)}
+					src={image}
 					alt={captions[image] || fallbackAlt}
 					class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
 					loading="lazy"

@@ -6,7 +6,6 @@
 	import Skeleton from "$lib/theme/Skeleton.svelte";
 	import SponsorWall from "$lib/components/SponsorWall.svelte";
 	import SponsorshipTiers from "$lib/components/SponsorshipTiers.svelte";
-	import { optimizedImage } from "$lib/image";
 	import { apiRoot, type Partner, type Sponsor } from "$lib/theme/content";
 
 	let partners = $state<Partner[]>([]);
@@ -76,7 +75,7 @@
 							<span class="flex h-16 w-24 shrink-0 items-center justify-center border border-[var(--arc-line)] bg-[var(--arc-surface)] p-2">
 								{#if partner.imageUrl}
 									<img
-										src={optimizedImage(partner.imageUrl, 256)}
+										src={partner.imageUrl}
 										alt={partner.name}
 										class="max-h-full max-w-full object-contain"
 										loading="lazy"

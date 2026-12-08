@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
 	import UploadProgress from "$lib/components/UploadProgress.svelte";
-	import { optimizedImage } from "$lib/image";
 	import { formatDuration } from "$lib/duration";
 	import { uploadPhoto, type MemberProfile } from "$lib/memberSession";
 
@@ -35,7 +34,7 @@
 	<div class="relative shrink-0 self-center sm:self-auto">
 		{#if profile.photoUrl}
 			<img
-				src={optimizedImage(profile.photoUrl, 384)}
+				src={profile.photoUrl}
 				alt={profile.name}
 				class="h-24 w-24 rounded-2xl border border-[var(--arc-line)] object-cover"
 			/>

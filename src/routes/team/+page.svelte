@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { optimizedImage } from "$lib/image";
 	import { onMount } from "svelte";
 	import Icon from "@iconify/svelte";
 	import Page from "$lib/theme/Page.svelte";
@@ -107,7 +106,7 @@
 							>
 								{#if member.photoUrl}
 									<img
-										src={optimizedImage(member.photoUrl, 384)}
+										src={member.photoUrl}
 										alt={member.name}
 										class="h-36 w-36 rounded-2xl border border-[var(--arc-line)] object-cover sm:h-40 sm:w-40"
 										loading="lazy"

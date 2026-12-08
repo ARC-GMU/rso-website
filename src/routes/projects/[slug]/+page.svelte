@@ -12,7 +12,6 @@
 	import ProjectMedia from "$lib/components/ProjectMedia.svelte";
 	import ProjectUpdates from "$lib/components/ProjectUpdates.svelte";
 	import { discordUrl, type Project } from "$lib/theme/content";
-	import { optimizedImage, optimizedSrcset } from "$lib/image";
 	import { parseProjectMember } from "$lib/projectMember";
 	import { loadProfile, member, type ProjectUpdate } from "$lib/memberSession";
 	import { toCaptionMap, type MediaCaption } from "$lib/mediaCaptions";
@@ -123,9 +122,7 @@
 					onclick={() => (lightboxIndex = 0)}
 				>
 					<img
-						src={optimizedImage(coverImage, 1920)}
-						srcset={optimizedSrcset(coverImage, 1920)}
-						sizes="(min-width: 1120px) 1120px, 100vw"
+						src={coverImage}
 						alt={project.name}
 						class="h-[220px] w-full object-cover sm:h-[320px] md:h-[400px]"
 						fetchpriority="high"

@@ -5,7 +5,6 @@
 	import Lightbox, { type LightboxImage } from "$lib/theme/Lightbox.svelte";
 	import MemberChip from "$lib/components/MemberChip.svelte";
 	import ProjectRow from "$lib/components/ProjectRow.svelte";
-	import { optimizedImage } from "$lib/image";
 	import { defaultSubTeamIcon, type SubTeam, type SubTeamMember } from "$lib/subTeams";
 	import type { PageData } from "./$types";
 
@@ -108,7 +107,7 @@
 						onclick={() => (lightboxIndex = index)}
 					>
 						<img
-							src={optimizedImage(image, 384)}
+							src={image}
 							alt={team.captions[image] || `${team.name} photo`}
 							class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
 							loading="lazy"

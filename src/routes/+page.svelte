@@ -14,7 +14,6 @@
 	import ProjectCard from "$lib/components/ProjectCard.svelte";
 	import SponsorWall from "$lib/components/SponsorWall.svelte";
 	import type { ClubEvent } from "$lib/components/EventList.svelte";
-	import { optimizedImage } from "$lib/image";
 	import { organizationSchema } from "$lib/structuredData";
 	import { loadSubTeams } from "$lib/subTeams";
 	import { apiRoot, discordUrl, emptyContent, loadClubContent, type ClubContent, type Project } from "$lib/theme/content";
@@ -116,7 +115,7 @@
 					<ModelTile kind="drone" />
 				</div>
 				<img
-					src={optimizedImage("/logos/logooo.png", 256)}
+					src="/logos/logooo.png"
 					alt=""
 					width="64"
 					height="64"
@@ -269,7 +268,7 @@
 									class="flex flex-col items-center gap-2 no-underline"
 								>
 									<img
-										src={optimizedImage(partner.imageUrl, 640)}
+										src={partner.imageUrl}
 										alt={partner.name}
 										class="h-20 w-auto max-w-full object-contain transition-opacity hover:opacity-80 sm:h-32 sm:max-w-[320px]"
 										loading="lazy"

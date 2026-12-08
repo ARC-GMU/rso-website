@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { optimizedImage } from "$lib/image";
 	import Icon from "@iconify/svelte";
 	import Page from "$lib/theme/Page.svelte";
 	import Panel from "$lib/theme/Panel.svelte";
@@ -167,7 +166,7 @@
 					>
 						{#if card.image}
 							<img
-								src={optimizedImage(card.image, 640)}
+								src={card.image}
 								alt={card.title}
 								class="h-44 w-full border-b border-[var(--arc-line)] object-cover"
 								loading="lazy"

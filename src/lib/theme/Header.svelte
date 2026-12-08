@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { optimizedImage } from "$lib/image";
 	import { page } from "$app/state";
 	import { afterNavigate } from "$app/navigation";
 	import Icon from "@iconify/svelte";
@@ -43,14 +42,14 @@
 			<div class="flex shrink-0 lg:flex-1">
 				<a href="/" class="no-underline" aria-label="Autonomous Robotics Club home">
 					<img
-						src={optimizedImage("/logos/arcc.png", 384)}
+						src="/logos/arcc.png"
 						width="100"
 						height="32"
 						alt="Autonomous Robotics Club (ARC)"
 						class="arc-logo-light h-8 w-auto"
 					/>
 					<img
-						src={optimizedImage("/logos/arcc_light.png", 384)}
+						src="/logos/arcc_light.png"
 						width="100"
 						height="32"
 						alt="Autonomous Robotics Club (ARC)"

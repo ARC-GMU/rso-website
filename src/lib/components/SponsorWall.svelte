@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { optimizedImage } from "$lib/image";
 	import type { Sponsor } from "$lib/theme/content";
 	import { groupSponsorsByTier } from "$lib/sponsorship";
 
@@ -45,7 +44,7 @@
 						>
 							{#if sponsor.imageUrl}
 								<img
-									src={optimizedImage(sponsor.imageUrl, 640)}
+									src={sponsor.imageUrl}
 									alt={sponsor.name}
 									class="w-auto object-contain {group.tier?.logoClass || 'h-16 max-w-[200px]'}"
 									loading="lazy"

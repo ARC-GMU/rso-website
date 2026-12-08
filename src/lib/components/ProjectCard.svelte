@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { optimizedImage } from "$lib/image";
 	import Icon from "@iconify/svelte";
 	import type { Project } from "$lib/theme/content";
 
@@ -17,7 +16,7 @@
 	<div class="relative">
 		{#if project.images && project.images.length > 0}
 			<img
-				src={optimizedImage(project.images[0], 640)}
+				src={project.images[0]}
 				alt={project.name}
 				class="h-44 w-full border-b border-[var(--arc-line)] object-cover"
 				loading="lazy"

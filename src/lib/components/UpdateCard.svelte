@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
-	import { optimizedImage } from "$lib/image";
 	import { authorHref, fullDate, relativeDate } from "$lib/updateFormat";
 	import type { ProjectUpdate } from "$lib/memberSession";
 
@@ -38,7 +37,7 @@
 		>
 			{#if update.authorPhotoUrl}
 				<img
-					src={optimizedImage(update.authorPhotoUrl, 256)}
+					src={update.authorPhotoUrl}
 					alt=""
 					class="h-6 w-6 shrink-0 rounded-full border border-[var(--arc-line)] object-cover"
 					loading="lazy"
@@ -127,7 +126,7 @@
 						onclick={() => onOpenImage(index)}
 					>
 						<img
-							src={optimizedImage(image, 384)}
+							src={image}
 							alt={update.title}
 							class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
 							loading="lazy"

@@ -8,7 +8,6 @@
 	import CopyLinkButton from "$lib/theme/CopyLinkButton.svelte";
 	import Lightbox, { type LightboxImage } from "$lib/theme/Lightbox.svelte";
 	import ProjectRow from "$lib/components/ProjectRow.svelte";
-	import { optimizedImage } from "$lib/image";
 	import { formatDuration } from "$lib/duration";
 	import { socialLinkIcon, socialLinkLabel } from "$lib/socialLink";
 	import type { PublicMemberProfile } from "$lib/memberSession";
@@ -84,7 +83,7 @@
 			<section class="flex flex-col gap-5 bg-[var(--arc-surface)] p-5 sm:flex-row sm:items-center sm:p-8">
 				{#if profile.photoUrl}
 					<img
-						src={optimizedImage(profile.photoUrl, 384)}
+						src={profile.photoUrl}
 						alt={profile.name}
 						class="h-28 w-28 shrink-0 self-center rounded-2xl border border-[var(--arc-line)] object-cover sm:self-auto"
 						decoding="async"
@@ -182,7 +181,7 @@
 										onclick={() => (lightboxIndex = index)}
 									>
 										<img
-											src={optimizedImage(item.url, 384)}
+											src={item.url}
 											alt={item.caption || profile.name}
 											class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
 											loading="lazy"

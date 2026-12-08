@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { optimizedImage, optimizedSrcset } from "$lib/image";
 	import Icon from "@iconify/svelte";
 	import Header from "$lib/theme/Header.svelte";
 	import Footer from "$lib/theme/Footer.svelte";
@@ -69,9 +68,7 @@
 			{#if post.coverImageUrl}
 				<div class="h-64 w-full overflow-hidden border-b border-[var(--arc-line)] md:h-96">
 					<img
-						src={optimizedImage(post.coverImageUrl, 1920)}
-						srcset={optimizedSrcset(post.coverImageUrl, 1920)}
-						sizes="(min-width: 1120px) 1120px, 100vw"
+						src={post.coverImageUrl}
 						alt={post.title}
 						class="h-full w-full object-cover"
 						fetchpriority="high"

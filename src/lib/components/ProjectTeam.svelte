@@ -2,7 +2,6 @@
 	import { onMount } from "svelte";
 	import Icon from "@iconify/svelte";
 	import { apiRoot } from "$lib/theme/content";
-	import { optimizedImage } from "$lib/image";
 	import { parseProjectMember } from "$lib/projectMember";
 
 	type ProjectSubTeam = { id: string; name: string; slug?: string; members?: unknown[] };
@@ -102,7 +101,7 @@
 						>
 							{#if photoUrl}
 								<img
-									src={optimizedImage(photoUrl, 256)}
+									src={photoUrl}
 									alt={person.name}
 									class="h-9 w-9 shrink-0 rounded-full border border-[var(--arc-line)] object-cover"
 									loading="lazy"
