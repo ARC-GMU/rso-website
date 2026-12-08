@@ -93,9 +93,9 @@
 
 	<main class="arc-shell flex flex-col gap-6 py-8 sm:py-12">
 		<section class="arc-panel grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
-			<div class="flex flex-col justify-center p-6 sm:p-10">
+			<div class="@container flex flex-col justify-center p-6 sm:p-10">
 				<div class="arc-label text-[var(--arc-muted)]">GEORGE MASON UNIVERSITY</div>
-				<h1 class="mt-3 text-[2rem] leading-[1.15] font-bold sm:text-[2.8rem]">Autonomous Robotics Club</h1>
+				<h1 class="mt-3 text-[2rem] leading-[1.15] font-bold sm:text-[min(2.8rem,6.8cqi)] sm:whitespace-nowrap">Autonomous Robotics Club</h1>
 				{#if content.whatWeDo}
 					<div class="arc-label mt-3 text-[13px] text-[var(--arc-accent)]">{content.whatWeDo.toUpperCase()}</div>
 				{/if}
