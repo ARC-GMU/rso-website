@@ -27,7 +27,7 @@
 		{/each}
 	</div>
 	{#if socialLinks.length > 0}
-		<div class="flex flex-wrap gap-2 border-t border-[var(--arc-line)] px-5 py-3">
+		<div class="flex flex-wrap justify-center gap-2 border-t border-[var(--arc-line)] px-5 py-3">
 			{#each socialLinks as social (social.url)}
 				<a
 					href={social.url}
