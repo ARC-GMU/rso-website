@@ -34,34 +34,64 @@ export const clubBenefits: ClubBenefit[] = [
 export const projectProposalUrl = "https://forms.gle/Z3ULvDuPQg454DPv7";
 
 export const projectProposalRequirements = [
-	"Materials you will need",
+	"Materials needed and estimated funding",
 	"How long the project will last",
-	"How much funding you will need",
-	"At least 4 interested members",
-	"Project milestones",
-	"Project end goal"
+	"Who is interested (at least 4 members)",
+	"Project milestones and end goal"
 ];
 
 export const opportunities: Opportunity[] = [
 	{
-		title: "Join a Sub Team",
+		title: "Join a Project Team",
 		category: "club",
 		organization: "ARC",
-		summary: "Pick a sub team that matches what you want to learn and start building with them.",
+		summary:
+			"Robotics, software and research teams each have their own Discord channel. Ask in Discord or at a General Meeting to join one.",
 		href: "/subteams",
 		external: false,
 		timing: "Anytime",
 		tags: ["New Members"]
 	},
 	{
+		title: "Start a New Team",
+		category: "club",
+		organization: "ARC",
+		summary: "Already have a group? Ping @Adith on Discord with your team members and team name.",
+		href: discordUrl,
+		external: true,
+		timing: "Anytime"
+	},
+	{
 		title: "Propose a Project",
 		category: "club",
 		organization: "ARC",
-		summary: "Have an idea? Pitch it to the club. Funded projects get materials and a team.",
+		summary: "Have an idea? Submit the Project Proposal Form with at least 4 interested members.",
 		href: projectProposalUrl,
 		external: true,
 		timing: "Anytime",
 		tags: ["Funding"]
+	},
+	{
+		title: "Business Team",
+		category: "club",
+		organization: "ARC",
+		summary:
+			"Not into building? Help run and grow the club as a Project Manager, Finance Manager, Marketing, Video Editor, or Photographer and Videographer.",
+		href: "/resources",
+		external: false,
+		timing: "Apply anytime",
+		tags: ["Everyone", "Non-Technical"]
+	},
+	{
+		title: "Maker Meetings",
+		category: "club",
+		organization: "ARC",
+		summary:
+			"Work on your project in our lab at the Mason Autonomy and Robotics Center, Tuesdays and Thursdays 2 to 4 PM. Request one from an officer on Discord.",
+		href: discordUrl,
+		external: true,
+		timing: "On request",
+		tags: ["Lab Access"]
 	},
 	{
 		title: "Officer and Lead Roles",
@@ -86,10 +116,11 @@ export const opportunities: Opportunity[] = [
 		title: "Raytheon Autonomous Vehicle Competition",
 		category: "competitions",
 		organization: "RTX",
-		summary: "Build an autonomous vehicle and compete against other universities. ARC took 1st place in 2024 and 2026.",
+		summary:
+			"The club's main competition. ARC took 1st place in 2024 and 2026. Active members can join the Core Team with the Core Team Application Form.",
 		href: "/about/ravc",
 		external: false,
-		timing: "Team forms each year",
+		timing: "Core Team forms each year",
 		tags: ["Drones", "Autonomy"]
 	},
 	{
@@ -225,11 +256,32 @@ export const opportunities: Opportunity[] = [
 		title: "Club Workshops",
 		category: "learning",
 		organization: "ARC",
-		summary: "Arduino, Raspberry Pi, CAD, KiCad and PCB design, Python, C++, and AI and Robotics.",
+		summary:
+			"Beginner friendly workshops on Arduino, Raspberry Pi, CAD, KiCad and PCB design, Python, C++, AI and Robotics, MAVLink, and ROS 2. Vote with the Workshop Interest Form.",
 		href: "/events",
 		external: false,
 		timing: "During the semester",
 		tags: ["Hardware", "Mechanical", "Electrical", "Software"]
+	},
+	{
+		title: "New Member Learning Path",
+		category: "learning",
+		organization: "ARC",
+		summary: "No experience? Start with Python, electronics, CAD, ROS 2 or drones and learn by doing on a team.",
+		href: "/faq",
+		external: false,
+		timing: "Anytime",
+		tags: ["New Members"]
+	},
+	{
+		title: "ARC GitHub",
+		category: "learning",
+		organization: "ARC",
+		summary: "Club code and the ROS 2 Docker workspace. Ask an officer if you need access.",
+		href: "https://github.com/ARC-GMU",
+		external: true,
+		timing: "Anytime",
+		tags: ["Software"]
 	},
 ];
 

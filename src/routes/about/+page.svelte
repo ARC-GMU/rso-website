@@ -4,7 +4,12 @@
 	import Panel from "$lib/theme/Panel.svelte";
 	import FaqList from "$lib/components/FaqList.svelte";
 	import LocationLink from "$lib/theme/LocationLink.svelte";
+	import InfoGrid from "$lib/components/InfoGrid.svelte";
+	import MeetingTypes from "$lib/components/MeetingTypes.svelte";
+	import WorkspaceList from "$lib/components/WorkspaceList.svelte";
 	import { focusAreas, highlight } from "$lib/aboutContent";
+	import { clubFacts, clubHistory, communicationChannels, githubUrl, guideFaqs, mergeFaqs } from "$lib/onboarding";
+	import { meetingsFromSchedule } from "$lib/meetings";
 	import { discordUrl, mason360Url } from "$lib/theme/content";
 	import type { PageData } from "./$types";
 
@@ -25,6 +30,9 @@
 		4: "lg:grid-cols-4",
 		5: "lg:grid-cols-5"
 	};
+
+	let faqs = $derived(mergeFaqs(guideFaqs, data.faqs));
+	let meetings = $derived(meetingsFromSchedule(data.schedule));
 
 	let tileCount = $derived(stats.length + 1);
 	let highlightSpansRow = $derived(tileCount % 2 === 1);
@@ -52,6 +60,7 @@
 			{#if data.missionStatement}
 				<p class="arc-body m-0 mt-3 text-[17px]">{data.missionStatement}</p>
 			{/if}
+			<p class="arc-note m-0 mt-4 text-[15px]">{clubHistory}</p>
 		</section>
 
 		<section class="flex flex-col gap-3 bg-[var(--arc-surface)] p-5 text-[14px] font-medium text-[var(--arc-ink-2)] sm:p-8">
@@ -64,7 +73,7 @@
 			{#each data.schedule as entry}
 				<div class="flex items-start gap-2">
 					<Icon icon="mdi:clock-outline" class="mt-0.5 shrink-0 text-base text-[var(--arc-accent)]" />
-					{entry.day}, {entry.time}
+					{entry.title ? `${entry.title}: ` : ""}{entry.day}, {entry.time}
 				</div>
 			{/each}
 		</section>
@@ -96,6 +105,10 @@
 		{/each}
 	</div>
 
+	<Panel>
+		<InfoGrid items={clubFacts} columns="sm:grid-cols-2 lg:grid-cols-4" />
+	</Panel>
+
 	<Panel title="WHAT WE WORK ON">
 		<p class="arc-note m-0">Projects change every year. These are the areas they span.</p>
 		<div class="mt-5 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -113,6 +126,24 @@
 				</div>
 			{/each}
 		</div>
+	</Panel>
+
+	<Panel title="MEETINGS" flush>
+		{#snippet action()}
+			<a href="/events" class="arc-link">ALL EVENTS</a>
+		{/snippet}
+		<MeetingTypes {meetings} />
+	</Panel>
+
+	<Panel title="WHERE WE BUILD" flush>
+		<WorkspaceList />
+	</Panel>
+
+	<Panel title="STAY CONNECTED">
+		{#snippet action()}
+			<a href={githubUrl} target="_blank" rel="noopener noreferrer" class="arc-link">GITHUB</a>
+		{/snippet}
+		<InfoGrid items={communicationChannels} columns="sm:grid-cols-2 lg:grid-cols-4" />
 	</Panel>
 
 	<a
@@ -176,20 +207,18 @@
 		</Panel>
 	{/if}
 
-	{#if data.faqs.length > 0}
-		<Panel title="FAQ" flush>
-			{#snippet action()}
-				<a href="/faq" class="arc-link">NEW MEMBER GUIDE</a>
-			{/snippet}
-			<FaqList faqs={data.faqs} />
-		</Panel>
-	{/if}
+	<Panel title="FAQ" flush>
+		{#snippet action()}
+			<a href="/faq" class="arc-link">NEW MEMBER GUIDE</a>
+		{/snippet}
+		<FaqList {faqs} />
+	</Panel>
 
 	<Panel>
 		<div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
 			<div>
 				<h2 class="arc-h2">WANT TO BUILD WITH US?</h2>
-				<p class="arc-note m-0 mt-2">Join the Discord, sign up on Mason360 and come to a meeting.</p>
+				<p class="arc-note m-0 mt-2">Sign up on Mason360, join the Discord, and come to a General Meeting.</p>
 			</div>
 			<div class="flex flex-wrap gap-3">
 				<a href={discordUrl} target="_blank" rel="noopener noreferrer" class="arc-btn">JOIN THE DISCORD</a>

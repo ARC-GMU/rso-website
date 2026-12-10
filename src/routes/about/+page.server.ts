@@ -2,6 +2,7 @@ import { apiRoot } from "$lib/theme/content";
 import { loadFaqs } from "$lib/faq";
 import { loadSubTeams } from "$lib/subTeams";
 import { fetchDiscordMemberCount } from "$lib/discord";
+import type { ScheduleEntry } from "$lib/meetings";
 import type { PageServerLoad } from "./$types";
 
 export const prerender = false;
@@ -39,7 +40,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 		missionStatement: (about?.missionStatement ?? "") as string,
 		whatWeDo: (about?.whatWeDo ?? "") as string,
 		location: (about?.location ?? "") as string,
-		schedule: (events?.schedule ?? []) as { day: string; time: string }[],
+		schedule: (events?.schedule ?? []) as ScheduleEntry[],
 		pages: (Array.isArray(pages) ? pages : []) as AboutPageSummary[],
 		faqs,
 		stats: {

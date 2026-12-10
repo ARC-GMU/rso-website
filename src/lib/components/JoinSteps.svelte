@@ -3,7 +3,7 @@
 	import { joinSteps } from "$lib/joinSteps";
 </script>
 
-<ol class="m-0 grid list-none grid-cols-1 gap-[2px] border-2 border-[var(--arc-line)] bg-[var(--arc-line)] p-0 sm:grid-cols-2 lg:grid-cols-4">
+<ol class="m-0 grid list-none grid-cols-1 gap-[2px] border-2 border-[var(--arc-line)] bg-[var(--arc-line)] p-0 sm:grid-cols-2 lg:grid-cols-3">
 	{#each joinSteps as step, index (step.title)}
 		<li class="flex min-w-0 flex-col gap-3 bg-[var(--arc-surface)] p-5">
 			<div class="flex items-center gap-3">
